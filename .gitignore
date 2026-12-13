@@ -1,0 +1,29 @@
+# Secrets & local environment — NEVER commit these
+.env
+.env.*
+!.env.example
+.secrets/
+*.pem
+*.key
+
+# Node / TypeScript
+node_modules/
+dist/
+cli/dist/
+npm-debug.log*
+
+# Foundry build artifacts & broadcast logs
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+out/
+cache/
+broadcast/
+lcov.info
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/

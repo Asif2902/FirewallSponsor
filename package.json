@@ -1,0 +1,33 @@
+{
+  "name": "pharos-firewall-sponsor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FirewallSponsor — Pharos Atlantic Track 1 custom willPay policy contract combining a deterministic calldata revert firewall with nonce-window EIP-712 session vouchers.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build:contracts": "forge build --root contracts",
+    "test:contracts": "forge test --root contracts --fork-state-by-number --hardfork cancun -vv",
+    "test:contracts:fork": "forge test --root contracts --fork-url https://atlantic.dplabs-internal.com --fork-state-by-number --hardfork cancun -vv",
+    "coverage:contracts": "forge coverage --root contracts --fork-url https://atlantic.dplabs-internal.com --fork-state-by-number --hardfork cancun",
+    "typecheck": "tsc --noEmit",
+    "test:cli": "tsx --test cli/test/*.test.ts",
+    "preflight": "tsx cli/src/preflight.ts",
+    "issuer": "tsx cli/src/issuer.ts",
+    "deploy": "tsx cli/src/deploy.ts",
+    "verify": "tsx cli/src/verify.ts",
+    "scan:secrets": "tsx cli/src/secret-scan.ts"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "ethers": "6.17.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  }
+}

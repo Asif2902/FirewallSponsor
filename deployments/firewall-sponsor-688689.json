@@ -1,0 +1,72 @@
+{
+  "chainId": 688689,
+  "network": "Pharos Atlantic Testnet (v0.19.0)",
+  "firewallSponsor": "0x774453B7A832c83a1BD4adB4ca1e332107432A8f",
+  "explorerContract": "https://atlantic.pharosscan.xyz/address/0x774453B7A832c83a1BD4adB4ca1e332107432A8f",
+  "sourcifyVerification": {
+    "status": "exact_match",
+    "matchId": "61952694",
+    "url": "https://repo.sourcify.dev/688689/0x774453B7A832c83a1BD4adB4ca1e332107432A8f"
+  },
+  "sponsorRegistry": "0x6971878D08a820dCd2ac83a879752788aDE4F6C5",
+  "referenceApp": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+  "owner": "0x7d9Cb2994D86B6a4e65761B5d81DADa69ce54a7f",
+  "operator": "0x5124f65c2F26Df400B41167103Df610Adc722a07",
+  "initialIssuer": "0x7d9Cb2994D86B6a4e65761B5d81DADa69ce54a7f",
+  "globalMaxFeePerGasWei": "20000000000",
+  "globalMaxFeePerGasGwei": "20",
+  "vaultMaxGasPriceWei": "20000000000",
+  "vaultMaxGasPriceGwei": "20",
+  "domainSeparator": "0xb75939aab972ba33d27434a646848a73166bc9569201b507f0c35ea0b30e262b",
+  "paused": true,
+  "supportsInterface": {
+    "ISponsor_0x1e0cf379": true,
+    "IERC165_0x01ffc9a7": true,
+    "invalid_0xffffffff": false
+  },
+  "referenceAppRunRule": {
+    "target": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+    "selector": "0xa444f5e9",
+    "ruleKey": "0x910a1314a42b3b95349f2c1f96ccb9e746bae2c4154bf09f33fb377c1f53fadb",
+    "authMode": "BUDGET_AND_VOUCHER",
+    "maxGas": "280000",
+    "maxFeePerGas": "0",
+    "minDataLen": 36,
+    "maxDataLen": 36,
+    "checks": [
+      {
+        "word": 0,
+        "op": "GTE",
+        "a": "1",
+        "b": "0"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "step": "deploy",
+      "txHash": "0xb273f79f1703c4b59a2f26a560ecfc5dcf484570f3fc9dc8680aa731e238a031",
+      "block": 34577209,
+      "gasUsed": "3470597"
+    },
+    {
+      "step": "setRule(ReferenceApp.run, n >= 1)",
+      "txHash": "0xc47f754544d3aa22df92ec0704f1c26538d3e4c83c63149ee27a13b4b7305476",
+      "block": 34577236,
+      "gasUsed": "148273"
+    },
+    {
+      "step": "setVaultMaxGasPrice(20 gwei)",
+      "txHash": "0x45fe2854fbbeaad2277e373d677807484e268fca96fa8abed92a87961094a29c",
+      "block": 34577253,
+      "gasUsed": "60691"
+    }
+  ],
+  "compiler": {
+    "solc": "0.8.24",
+    "evmVersion": "paris",
+    "optimizer": true,
+    "runs": 200
+  },
+  "recordedAt": "2026-12-13T18:28:00Z"
+}
