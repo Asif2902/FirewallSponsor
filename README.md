@@ -16,25 +16,25 @@ It solves two foundational problems in native gas sponsorship:
 
 ```mermaid
 flowchart TD
-    Issuer["Off-Chain Voucher Issuer (0 PROS)"] -->|"158-byte EIP-712 payerData"| Sender["User EOA (0x53 Tx)"]
-    Admin["Owner / Operator"] -->|"setRule, grantBudget, bumpSenderEpoch, setPaused"| Sponsor["FirewallSponsor (ISponsor 0x1e0cf379)"]
-    Admin -->|"setVaultMaxGasPrice, fundAndLock, exit"| Registry["SponsorRegistry Vault (0x6971...f6c5)"]
+    Issuer["Off-Chain Voucher Issuer - 0 PROS"] -->|158-byte EIP-712 payerData| Sender["User EOA - Type 0x53 Tx"]
+    Admin["Owner and Operator"] -->|setRule, grantBudget, bumpSenderEpoch, setPaused| Sponsor["FirewallSponsor - ISponsor 0x1e0cf379"]
+    Admin -->|setVaultMaxGasPrice, fundAndLock, exit| Registry["SponsorRegistry Vault - 0x6971...f6c5"]
 
-    Sender -->|"Type 0x53 Signed Tx"| Node["Pharos Atlantic v0.19.0 Node"]
-    Node -->|"1. ERC-165 & Vault Water-Level Check"| Registry
-    Node -->|"2. willPay(PaymentContext)"| Sponsor
+    Sender -->|Signed Type 0x53 Tx| Node["Pharos Atlantic v0.19.0 Node"]
+    Node -->|ERC-165 and Vault Water-Level Check| Registry
+    Node -->|willPay PaymentContext| Sponsor
 
-    subgraph Policy["Deterministic _evaluate Pipeline (Zero Shared Writes)"]
-        S1["Envelope & Rule Lookup (paused, chainId, 1 call, value=0)"]
-        S2["Gas/Fee Caps & Calldata Length Bounds"]
-        S3["Calldata Revert Firewall (ArgRules 8 Ops)"]
-        S4["Per-Sender Budget and/or 158B EIP-712 Voucher"]
+    subgraph Policy["Deterministic Evaluate Pipeline - Zero Shared Writes"]
+        S1["Step 1 - Envelope and Rule Lookup"]
+        S2["Step 2 - Gas, Fee Caps and Calldata Length"]
+        S3["Step 3 - Calldata Revert Firewall - 8 ArgRules Ops"]
+        S4["Step 4 - Per-Sender Budget and 158B EIP-712 Voucher"]
         S1 --> S2 --> S3 --> S4
     end
 
-    Sponsor --> Policy
-    Policy -->|"true: emit Sponsored + update sender-local slot(s)"| Target["Target Contract (e.g. ReferenceApp)"]
-    Policy -->|"false: rollback willPay frame (Sponsor pays 0)"| Decline["Status 0x0 Included (Sender Pays Gas)"]
+    Sponsor --> S1
+    S4 -->|Approved - emit Sponsored and update sender slot| Target["Target Contract - ReferenceApp"]
+    S4 -->|Declined - rollback willPay and sponsor pays 0| Decline["Status 0x0 Included - Sender Pays Gas"]
 ```
 
 ---
@@ -44,34 +44,34 @@ flowchart TD
 ```mermaid
 sequenceDiagram
     participant U as Sender EOA
-    participant N as Pharos Node (Atlantic v0.19.0)
+    participant N as Pharos Node
     participant F as FirewallSponsor
     participant R as SponsorRegistry
-    participant T as Target Contract (e.g. ReferenceApp)
+    participant T as ReferenceApp
 
-    U->>N: Submit Type 0x53 Tx (to, data, gasLimit, maxFeePerGas, payerData)
-    N->>R: Verify ERC-165 (0x1e0cf379), lockedBalance >= water level, no pending exit
-    N->>F: willPay(PaymentContext) [msg.sender == ctx.sender]
-    F->>F: Guard ctx.sender == msg.sender & run _evaluate(ctx)
+    U->>N: Submit Type 0x53 Tx with payerData
+    N->>R: Verify ERC-165, lockedBalance >= water level, no exit
+    N->>F: willPay(PaymentContext) as msg.sender == ctx.sender
+    F->>F: Guard ctx.sender == msg.sender and run _evaluate
 
-    alt Policy Approved (Reason.Approved == 0)
-        F->>F: Update sender-local budgetWei and/or voucherSpent
-        F-->>N: Emit Sponsored(...) & return true
-        N->>T: Execute ctx.calls[0]
+    alt Policy Approved - Reason 0
+        F->>F: Update sender-local budgetWei and voucherSpent
+        F-->>N: Emit Sponsored and return true
+        N->>T: Execute target call
         alt Target Call Succeeds
             T-->>N: Status 0x1
-            N->>R: Debit actual gasUsed * effectiveGasPrice from Sponsor Vault
-            Note over U,R: APPROVED_SUCCESS — Sender delta = 0, Sponsor pays gas
-        else Target Call Reverts (State-Dependent Revert)
-            T-->>N: Status 0x0 (Sponsored log & willPay writes RETAINED)
-            N->>R: Debit actual gasUsed * effectiveGasPrice from Sponsor Vault
-            Note over U,R: APPROVED_REVERTED — Sender delta = 0, Sponsor pays gas (bounded by caps)
+            N->>R: Debit gasUsed * effectiveGasPrice from Vault
+            Note over U,R: APPROVED_SUCCESS - Sender delta 0, Sponsor pays gas
+        else Target Call Reverts
+            T-->>N: Status 0x0 - Sponsored log retained
+            N->>R: Debit gasUsed * effectiveGasPrice from Vault
+            Note over U,R: APPROVED_REVERTED - Sender delta 0, Sponsor pays gas
         end
-    else Policy Declined (e.g. ArgRuleFailed on run(0))
-        F-->>N: Return false (entire willPay frame rolled back, NO Sponsored log)
-        Note over N,T: Target call skipped; Atlantic v0.19.0 includes receipt status 0x0
+    else Policy Declined - e.g. ArgRuleFailed on run 0
+        F-->>N: Return false - willPay frame rolled back, no Sponsored log
+        Note over N,T: Target skipped - Atlantic includes receipt status 0x0
         N->>U: Charge gasUsed * effectiveGasPrice to Sender EOA
-        Note over U,R: DECLINED — Sponsor pays 0, Sender pays gas
+        Note over U,R: DECLINED - Sponsor pays 0, Sender pays gas
     end
 ```
 
