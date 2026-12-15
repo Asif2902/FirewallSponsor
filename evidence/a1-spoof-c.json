@@ -1,0 +1,47 @@
+{
+  "case": "A1-spoof-C",
+  "family": "A",
+  "sponsor": "0x774453B7A832c83a1BD4adB4ca1e332107432A8f",
+  "sender": "0x6245f2558c9792450436141426024332c0D5Df80",
+  "txHash": "0x32000d0c9f6c16fa76969a07f3cf981e3d2a085c7bf606a7ca244d55a27b0be6",
+  "blockNumber": 34669275,
+  "type": "0x53",
+  "status": "0x0",
+  "gasLimit": "220000",
+  "gasUsed": "43739",
+  "effectiveGasPrice": "1000000000",
+  "actualGasFeeWei": "43739000000000",
+  "decision": {
+    "reason": "NoBudget",
+    "reasonCode": 11,
+    "failedArgIndex": null,
+    "source": "checkPayment at pre-send block 34669271"
+  },
+  "senderBalance": {
+    "before": "19979000000000000",
+    "after": "19935261000000000",
+    "delta": "-43739000000000",
+    "blocks": [
+      34669274,
+      34669275
+    ]
+  },
+  "sponsorBudget": {
+    "account": "0x6245f2558c9792450436141426024332c0D5Df80",
+    "before": "0",
+    "after": "0",
+    "blocks": [
+      34669274,
+      34669275
+    ]
+  },
+  "sponsoredLog": null,
+  "feeBearer": "sender",
+  "classification": "DECLINED",
+  "explorer": "https://atlantic.pharosscan.xyz/tx/0x32000d0c9f6c16fa76969a07f3cf981e3d2a085c7bf606a7ca244d55a27b0be6",
+  "notes": [
+    "Account C presents a valid voucher signed for Account A; declined (NoBudget in BUDGET_AND_VOUCHER or BadSignature in VOUCHER_ONLY), C pays gas, A & B budgets untouched.",
+    "Receipt metadata listed payer=0x774453B7A832c83a1BD4adB4ca1e332107432A8f, ignored because no approval log exists and sender paid exact gas fee (43739000000000 wei).",
+    "Account B control budget verified unchanged (17800000000000000 wei)."
+  ]
+}

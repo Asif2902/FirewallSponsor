@@ -1,0 +1,45 @@
+{
+  "case": "B3-3-direct-willpay-spoof",
+  "family": "B",
+  "sponsor": "0x774453B7A832c83a1BD4adB4ca1e332107432A8f",
+  "sender": "0xd662fc3fFA695c7B049EBbA4c08aD4A9e25584BC",
+  "txHash": "0xf4388060e28d1e076c8d79036b676113ee8fc17a3b1188b2d2e24bee4e0c9918",
+  "blockNumber": 34669442,
+  "type": "0x02",
+  "status": "0x1",
+  "gasLimit": "180000",
+  "gasUsed": "32840",
+  "effectiveGasPrice": "1000000000",
+  "actualGasFeeWei": "32840000000000",
+  "decision": {
+    "reason": "DirectWillPayReturnedFalse",
+    "reasonCode": 20,
+    "failedArgIndex": null,
+    "source": "eth_call willPay(ctx) from 0xd662...84BC at block 34669438"
+  },
+  "senderBalance": {
+    "before": "19575750000000000",
+    "after": "19542910000000000",
+    "delta": "-32840000000000",
+    "blocks": [
+      34669441,
+      34669442
+    ]
+  },
+  "sponsorBudget": {
+    "account": "0x882C01C1a6eA94bbe06d9e1470adEe5971eBA49D",
+    "before": "17800000000000000",
+    "after": "17800000000000000",
+    "blocks": [
+      34669438,
+      34669442
+    ]
+  },
+  "sponsoredLog": null,
+  "feeBearer": "sender",
+  "classification": "SELF_PAID_STANDARD_TX",
+  "explorer": "https://atlantic.pharosscan.xyz/tx/0xf4388060e28d1e076c8d79036b676113ee8fc17a3b1188b2d2e24bee4e0c9918",
+  "notes": [
+    "B3 Leg 3/5: Direct standard type 0x02 spoof where Account A calls willPay(ctx) with ctx.sender=B and a valid B voucher -> returns false (ctx.sender != msg.sender), NO Sponsored log, B budget UNCHANGED, A pays gas."
+  ]
+}

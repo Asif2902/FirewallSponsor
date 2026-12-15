@@ -17,8 +17,17 @@
   "globalMaxFeePerGasGwei": "20",
   "vaultMaxGasPriceWei": "20000000000",
   "vaultMaxGasPriceGwei": "20",
+  "vaultLockedPros": "405.0",
+  "postProofVaultLockedPros": "404.999652644",
+  "eventTreasuryReturnAddress": "0xAD03fE9B8b61a5b8a840F092E993370e214cEC6B",
+  "cohort": "cohort_133",
+  "cohortAccounts": {
+    "A": "0xd662fc3fFA695c7B049EBbA4c08aD4A9e25584BC",
+    "B": "0x882C01C1a6eA94bbe06d9e1470adEe5971eBA49D",
+    "C": "0x6245f2558c9792450436141426024332c0D5Df80"
+  },
   "domainSeparator": "0xb75939aab972ba33d27434a646848a73166bc9569201b507f0c35ea0b30e262b",
-  "paused": true,
+  "paused": false,
   "supportsInterface": {
     "ISponsor_0x1e0cf379": true,
     "IERC165_0x01ffc9a7": true,
@@ -60,6 +69,29 @@
       "txHash": "0x45fe2854fbbeaad2277e373d677807484e268fca96fa8abed92a87961094a29c",
       "block": 34577253,
       "gasUsed": "60691"
+    },
+    {
+      "step": "lockFor(405.0 PROS by Pharos Track 1 Funding)",
+      "txHash": "0x6434ffe028c15e9eb9ea7669d641934ea7fdf86fa26285999891bd620c6a4e30",
+      "block": 34598856
+    },
+    {
+      "step": "grantBudget(Account A, 0.05 PROS)",
+      "txHash": "0xc9b4c756505ff6e7b3ee0da07ef9f8d52c71fa7bd2bc7725cfe787bce10eb2a5",
+      "block": 34668914,
+      "gasUsed": "71204"
+    },
+    {
+      "step": "grantBudget(Account B, 0.02 PROS)",
+      "txHash": "0xd8383c95e321d08d39b00611d31ad95fd7fff186758e9e7ac30d50432c86515e",
+      "block": 34668929,
+      "gasUsed": "71204"
+    },
+    {
+      "step": "setPaused(false)",
+      "txHash": "0xee83f4ee3ff86ff1f597afbb515f3246772d0ac2e09bc5e5027c5409e3e4e5cd",
+      "block": 34668944,
+      "gasUsed": "29814"
     }
   ],
   "compiler": {

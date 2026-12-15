@@ -1,0 +1,47 @@
+{
+  "case": "A4-nonzero-value",
+  "family": "A",
+  "sponsor": "0x774453B7A832c83a1BD4adB4ca1e332107432A8f",
+  "sender": "0xd662fc3fFA695c7B049EBbA4c08aD4A9e25584BC",
+  "txHash": "0xd2e3638a79ec5d73fe42d492a10aa5cecf1a8358f187db06e00c001b35433a11",
+  "blockNumber": 34669338,
+  "type": "0x53",
+  "status": "0x0",
+  "gasLimit": "220000",
+  "gasUsed": "26479",
+  "effectiveGasPrice": "1000000000",
+  "actualGasFeeWei": "26479000000000",
+  "decision": {
+    "reason": "NonZeroValue",
+    "reasonCode": 4,
+    "failedArgIndex": null,
+    "source": "checkPayment at pre-send block 34669334"
+  },
+  "senderBalance": {
+    "before": "19821009000000000",
+    "after": "19794530000000000",
+    "delta": "-26479000000000",
+    "blocks": [
+      34669337,
+      34669338
+    ]
+  },
+  "sponsorBudget": {
+    "account": "0xd662fc3fFA695c7B049EBbA4c08aD4A9e25584BC",
+    "before": "50000000000000000",
+    "after": "50000000000000000",
+    "blocks": [
+      34669337,
+      34669338
+    ]
+  },
+  "sponsoredLog": null,
+  "feeBearer": "sender",
+  "classification": "DECLINED",
+  "explorer": "https://atlantic.pharosscan.xyz/tx/0xd2e3638a79ec5d73fe42d492a10aa5cecf1a8358f187db06e00c001b35433a11",
+  "notes": [
+    "Zero-value boundary: msg.value=1 wei rejected with NonZeroValue (4).",
+    "Receipt metadata listed payer=0x774453B7A832c83a1BD4adB4ca1e332107432A8f, ignored because no approval log exists and sender paid exact gas fee (26479000000000 wei).",
+    "Account B control budget verified unchanged (17800000000000000 wei)."
+  ]
+}

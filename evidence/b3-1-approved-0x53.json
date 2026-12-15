@@ -1,0 +1,56 @@
+{
+  "case": "B3-1-approved-0x53",
+  "family": "B",
+  "sponsor": "0x774453B7A832c83a1BD4adB4ca1e332107432A8f",
+  "sender": "0xd662fc3fFA695c7B049EBbA4c08aD4A9e25584BC",
+  "txHash": "0x624651637d50fa01a9603a091d5e2c8f4b06eb6513125a047b0b1bd132c69a19",
+  "blockNumber": 34669427,
+  "type": "0x53",
+  "status": "0x1",
+  "gasLimit": "220000",
+  "gasUsed": "86850",
+  "effectiveGasPrice": "1000000000",
+  "actualGasFeeWei": "86850000000000",
+  "decision": {
+    "reason": "Approved",
+    "reasonCode": 0,
+    "failedArgIndex": null,
+    "source": "checkPayment at pre-send block 34669424"
+  },
+  "senderBalance": {
+    "before": "19665211000000000",
+    "after": "19665211000000000",
+    "delta": "0",
+    "blocks": [
+      34669426,
+      34669427
+    ]
+  },
+  "sponsorBudget": {
+    "account": "0xd662fc3fFA695c7B049EBbA4c08aD4A9e25584BC",
+    "before": "47800000000000000",
+    "after": "45600000000000000",
+    "blocks": [
+      34669426,
+      34669427
+    ]
+  },
+  "sponsoredLog": {
+    "kind": "Sponsored",
+    "address": "0x774453B7A832c83a1BD4adB4ca1e332107432A8f",
+    "topic0": "0xa23110c9e9e30e56b5fe98a9c855f0aa841f652e2d5e1e9558a4e02a167512dd",
+    "logIndex": 0,
+    "sender": "0xd662fc3fFA695c7B049EBbA4c08aD4A9e25584BC",
+    "nonce": "11",
+    "ruleKey": "0x910a1314a42b3b95349f2c1f96ccb9e746bae2c4154bf09f33fb377c1f53fadb",
+    "reserveWei": "2200000000000000",
+    "voucherId": "0x4f11c2267fdb4ee7131c929a0fac54f20dd8bbc9ffbaedc5e0070229ecdb80c2"
+  },
+  "feeBearer": "sponsor",
+  "classification": "APPROVED_SUCCESS",
+  "explorer": "https://atlantic.pharosscan.xyz/tx/0x624651637d50fa01a9603a091d5e2c8f4b06eb6513125a047b0b1bd132c69a19",
+  "notes": [
+    "B3 Leg 1/5: Approved 0x53 tx before direct willPay calls.",
+    "Account B control budget verified unchanged (17800000000000000 wei)."
+  ]
+}

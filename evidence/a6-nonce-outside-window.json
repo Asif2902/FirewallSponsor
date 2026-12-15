@@ -1,0 +1,47 @@
+{
+  "case": "A6-nonce-outside-window",
+  "family": "A",
+  "sponsor": "0x774453B7A832c83a1BD4adB4ca1e332107432A8f",
+  "sender": "0xd662fc3fFA695c7B049EBbA4c08aD4A9e25584BC",
+  "txHash": "0xab3f0961a04f108d304640d84beb475a6acfe0e4cee4dbc3f5ff8ab8953b661e",
+  "blockNumber": 34669370,
+  "type": "0x53",
+  "status": "0x0",
+  "gasLimit": "220000",
+  "gasUsed": "49684",
+  "effectiveGasPrice": "1000000000",
+  "actualGasFeeWei": "49684000000000",
+  "decision": {
+    "reason": "NonceOutsideWindow",
+    "reasonCode": 15,
+    "failedArgIndex": null,
+    "source": "checkPayment at pre-send block 34669367"
+  },
+  "senderBalance": {
+    "before": "19764253000000000",
+    "after": "19714569000000000",
+    "delta": "-49684000000000",
+    "blocks": [
+      34669369,
+      34669370
+    ]
+  },
+  "sponsorBudget": {
+    "account": "0xd662fc3fFA695c7B049EBbA4c08aD4A9e25584BC",
+    "before": "50000000000000000",
+    "after": "50000000000000000",
+    "blocks": [
+      34669369,
+      34669370
+    ]
+  },
+  "sponsoredLog": null,
+  "feeBearer": "sender",
+  "classification": "DECLINED",
+  "explorer": "https://atlantic.pharosscan.xyz/tx/0xab3f0961a04f108d304640d84beb475a6acfe0e4cee4dbc3f5ff8ab8953b661e",
+  "notes": [
+    "Nonce-window boundary: current nonce=8 outside voucher [18, 23] -> NonceOutsideWindow (15).",
+    "Receipt metadata listed payer=0x774453B7A832c83a1BD4adB4ca1e332107432A8f, ignored because no approval log exists and sender paid exact gas fee (49684000000000 wei).",
+    "Account B control budget verified unchanged (17800000000000000 wei)."
+  ]
+}

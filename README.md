@@ -8,7 +8,7 @@ It solves two foundational problems in native gas sponsorship:
 2. **Deterministic Session Authorization (`Nonce-Window EIP-712 Session Vouchers`)**: Because `willPay` must remain strictly deterministic and cannot depend on `block.timestamp` or `block.number`, FirewallSponsor replaces wall-clock expirations with **158-byte packed EIP-712 vouchers bound to sender nonce windows (`[nonceFrom, nonceUntil]`)** and per-sender revocable epochs (`senderEpoch[sender]`), while implicitly hashing `(ctx.sender, ctx.calls[0].to, selector)` straight from `PaymentContext`.
 
 > [!NOTE]
-> `FirewallSponsor` is deployed live on Pharos Atlantic (`0x774453B7A832c83a1BD4adB4ca1e332107432A8f`, block `34577209`, paused awaiting Track 1 vault funding). Live boundary broadcast proofs remain marked **`[PENDING LIVE RUN]`** in [SUBMISSION_PROOF.md](SUBMISSION_PROOF.md) and [FEE_ATTRIBUTION.md](FEE_ATTRIBUTION.md) until vault funding and A/B/C address pack execution complete.
+> `FirewallSponsor` is live, Sourcify-verified (`exact_match`), funded with `405.0 PROS` in `SponsorRegistry` (`20 gwei` cap), and fully evidenced on Pharos Atlantic (`0x774453B7A832c83a1BD4adB4ca1e332107432A8f`). See [SUBMISSION_PROOF.md](SUBMISSION_PROOF.md), [FEE_ATTRIBUTION.md](FEE_ATTRIBUTION.md), and `evidence/*.json` for all 17 verified on-chain receipts.
 
 ---
 
@@ -180,7 +180,7 @@ npm run scan:secrets
 | `ReferenceApp` | `0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983` | `run(uint256)` = `0xa444f5e9` (reverts on `0`), `ping()` = `0x5c36b186` |
 | `FaucetSponsor` | `0x0873E89858D3B08da1B7Bd63a8846a12FfdB1356` | Official Atlantic faucet sponsor |
 | `TargetedSponsor` | `0x78e4F60a08118F57b63f063bAC296cC38a4adA66` | Official Atlantic targeted sponsor example |
-| **`FirewallSponsor`** | [`0x774453B7A832c83a1BD4adB4ca1e332107432A8f`](https://atlantic.pharosscan.xyz/address/0x774453B7A832c83a1BD4adB4ca1e332107432A8f) | Deployed at block `34577209`, `ReferenceApp.run(n >= 1)` configured, `20 gwei` vault cap set (paused pending funding) |
+| **`FirewallSponsor`** | [`0x774453B7A832c83a1BD4adB4ca1e332107432A8f`](https://atlantic.pharosscan.xyz/address/0x774453B7A832c83a1BD4adB4ca1e332107432A8f) | Live & [Sourcify `exact_match`](https://repo.sourcify.dev/688689/0x774453B7A832c83a1BD4adB4ca1e332107432A8f), `405 PROS` locked @ `20 gwei` cap, `ReferenceApp.run(n >= 1)` active |
 
 Network defaults (`config.atlantic.json`):
 - **RPC**: `https://atlantic.dplabs-internal.com` (public limit: `500 req / 5 min`, `64` pending tx/account, `1000` blocks max `eth_getLogs`)

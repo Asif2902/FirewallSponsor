@@ -1,0 +1,47 @@
+{
+  "case": "A5-gas-cap-exceeded",
+  "family": "A",
+  "sponsor": "0x774453B7A832c83a1BD4adB4ca1e332107432A8f",
+  "sender": "0xd662fc3fFA695c7B049EBbA4c08aD4A9e25584BC",
+  "txHash": "0x443424e5909fe2d56d3651d0685d5106268db3cb37c94a4540fadfb82359b9b2",
+  "blockNumber": 34669355,
+  "type": "0x53",
+  "status": "0x0",
+  "gasLimit": "330000",
+  "gasUsed": "30277",
+  "effectiveGasPrice": "1000000000",
+  "actualGasFeeWei": "30277000000000",
+  "decision": {
+    "reason": "GasCapExceeded",
+    "reasonCode": 7,
+    "failedArgIndex": null,
+    "source": "checkPayment at pre-send block 34669351"
+  },
+  "senderBalance": {
+    "before": "19794530000000000",
+    "after": "19764253000000000",
+    "delta": "-30277000000000",
+    "blocks": [
+      34669354,
+      34669355
+    ]
+  },
+  "sponsorBudget": {
+    "account": "0xd662fc3fFA695c7B049EBbA4c08aD4A9e25584BC",
+    "before": "50000000000000000",
+    "after": "50000000000000000",
+    "blocks": [
+      34669354,
+      34669355
+    ]
+  },
+  "sponsoredLog": null,
+  "feeBearer": "sender",
+  "classification": "DECLINED",
+  "explorer": "https://atlantic.pharosscan.xyz/tx/0x443424e5909fe2d56d3651d0685d5106268db3cb37c94a4540fadfb82359b9b2",
+  "notes": [
+    "Per-tx gas cap boundary: gasLimit=330000 > rule.maxGas=280000 -> GasCapExceeded (7).",
+    "Receipt metadata listed payer=0x774453B7A832c83a1BD4adB4ca1e332107432A8f, ignored because no approval log exists and sender paid exact gas fee (30277000000000 wei).",
+    "Account B control budget verified unchanged (17800000000000000 wei)."
+  ]
+}

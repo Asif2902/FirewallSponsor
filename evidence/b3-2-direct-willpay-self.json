@@ -1,0 +1,55 @@
+{
+  "case": "B3-2-direct-willpay-self",
+  "family": "B",
+  "sponsor": "0x774453B7A832c83a1BD4adB4ca1e332107432A8f",
+  "sender": "0xd662fc3fFA695c7B049EBbA4c08aD4A9e25584BC",
+  "txHash": "0x69e8746c24a49f557d35a22869ab5ca5db1acb6b56cfdc2cd250a55f507426bb",
+  "blockNumber": 34669434,
+  "type": "0x02",
+  "status": "0x1",
+  "gasLimit": "180000",
+  "gasUsed": "89461",
+  "effectiveGasPrice": "1000000000",
+  "actualGasFeeWei": "89461000000000",
+  "decision": {
+    "reason": "DirectWillPayReturnedTrue",
+    "reasonCode": 0,
+    "failedArgIndex": null,
+    "source": "eth_call willPay(ctx) from 0xd662...84BC at block 34669430"
+  },
+  "senderBalance": {
+    "before": "19665211000000000",
+    "after": "19575750000000000",
+    "delta": "-89461000000000",
+    "blocks": [
+      34669433,
+      34669434
+    ]
+  },
+  "sponsorBudget": {
+    "account": "0xd662fc3fFA695c7B049EBbA4c08aD4A9e25584BC",
+    "before": "45600000000000000",
+    "after": "43400000000000000",
+    "blocks": [
+      34669430,
+      34669434
+    ]
+  },
+  "sponsoredLog": {
+    "kind": "Sponsored",
+    "address": "0x774453B7A832c83a1BD4adB4ca1e332107432A8f",
+    "topic0": "0xa23110c9e9e30e56b5fe98a9c855f0aa841f652e2d5e1e9558a4e02a167512dd",
+    "logIndex": 0,
+    "sender": "0xd662fc3fFA695c7B049EBbA4c08aD4A9e25584BC",
+    "nonce": "12",
+    "ruleKey": "0x910a1314a42b3b95349f2c1f96ccb9e746bae2c4154bf09f33fb377c1f53fadb",
+    "reserveWei": "2200000000000000",
+    "voucherId": "0xdc8a1809b98b5e9edb0983f8b24ba837b5d2f46d7e56ad3ec968b03ec05316af"
+  },
+  "feeBearer": "sender",
+  "classification": "SELF_PAID_STANDARD_TX",
+  "explorer": "https://atlantic.pharosscan.xyz/tx/0x69e8746c24a49f557d35a22869ab5ca5db1acb6b56cfdc2cd250a55f507426bb",
+  "notes": [
+    "B3 Leg 2/5: Direct standard type 0x02 tx calling willPay(ctx) with ctx.sender == msg.sender (A). Sender A pays gas (SELF_PAID_STANDARD_TX) and only touches A own slot."
+  ]
+}

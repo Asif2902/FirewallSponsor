@@ -1,0 +1,47 @@
+{
+  "case": "A7-epoch-revoked",
+  "family": "A",
+  "sponsor": "0x774453B7A832c83a1BD4adB4ca1e332107432A8f",
+  "sender": "0xd662fc3fFA695c7B049EBbA4c08aD4A9e25584BC",
+  "txHash": "0x91e352e1a85a40dcc97fdef3cea046298d8af74cbfc32a757ea0477d2464a8d1",
+  "blockNumber": 34669395,
+  "type": "0x53",
+  "status": "0x0",
+  "gasLimit": "220000",
+  "gasUsed": "49358",
+  "effectiveGasPrice": "1000000000",
+  "actualGasFeeWei": "49358000000000",
+  "decision": {
+    "reason": "VoucherEpochRevoked",
+    "reasonCode": 14,
+    "failedArgIndex": null,
+    "source": "checkPayment at pre-send block 34669392"
+  },
+  "senderBalance": {
+    "before": "19714569000000000",
+    "after": "19665211000000000",
+    "delta": "-49358000000000",
+    "blocks": [
+      34669394,
+      34669395
+    ]
+  },
+  "sponsorBudget": {
+    "account": "0xd662fc3fFA695c7B049EBbA4c08aD4A9e25584BC",
+    "before": "50000000000000000",
+    "after": "50000000000000000",
+    "blocks": [
+      34669394,
+      34669395
+    ]
+  },
+  "sponsoredLog": null,
+  "feeBearer": "sender",
+  "classification": "DECLINED",
+  "explorer": "https://atlantic.pharosscan.xyz/tx/0x91e352e1a85a40dcc97fdef3cea046298d8af74cbfc32a757ea0477d2464a8d1",
+  "notes": [
+    "Operator bumped senderEpoch(A) from 0 to 1 in tx 0x259dedf52786bc139931927d335962f214e2e362c2f21991ac4acb4f315a402c; A then presented old epoch=0 voucher -> VoucherEpochRevoked (14).",
+    "Receipt metadata listed payer=0x774453B7A832c83a1BD4adB4ca1e332107432A8f, ignored because no approval log exists and sender paid exact gas fee (49358000000000 wei).",
+    "Account B control budget verified unchanged (17800000000000000 wei)."
+  ]
+}

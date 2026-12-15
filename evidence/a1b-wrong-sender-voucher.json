@@ -1,0 +1,47 @@
+{
+  "case": "A1b-wrong-sender-voucher",
+  "family": "A",
+  "sponsor": "0x774453B7A832c83a1BD4adB4ca1e332107432A8f",
+  "sender": "0xd662fc3fFA695c7B049EBbA4c08aD4A9e25584BC",
+  "txHash": "0x9e953aa6aa7e874cb4680306db356b980e5564675e24e7f450f08f8a2c4a20c9",
+  "blockNumber": 34669290,
+  "type": "0x53",
+  "status": "0x0",
+  "gasLimit": "220000",
+  "gasUsed": "57762",
+  "effectiveGasPrice": "1000000000",
+  "actualGasFeeWei": "57762000000000",
+  "decision": {
+    "reason": "BadSignature",
+    "reasonCode": 18,
+    "failedArgIndex": null,
+    "source": "checkPayment at pre-send block 34669287"
+  },
+  "senderBalance": {
+    "before": "19938105000000000",
+    "after": "19880343000000000",
+    "delta": "-57762000000000",
+    "blocks": [
+      34669289,
+      34669290
+    ]
+  },
+  "sponsorBudget": {
+    "account": "0xd662fc3fFA695c7B049EBbA4c08aD4A9e25584BC",
+    "before": "50000000000000000",
+    "after": "50000000000000000",
+    "blocks": [
+      34669289,
+      34669290
+    ]
+  },
+  "sponsoredLog": null,
+  "feeBearer": "sender",
+  "classification": "DECLINED",
+  "explorer": "https://atlantic.pharosscan.xyz/tx/0x9e953aa6aa7e874cb4680306db356b980e5564675e24e7f450f08f8a2c4a20c9",
+  "notes": [
+    "Cryptographic sender binding proof: budgeted Account A presents a voucher signed for Account C -> BadSignature (18) because ctx.sender is bound into the EIP-712 digest.",
+    "Receipt metadata listed payer=0x774453B7A832c83a1BD4adB4ca1e332107432A8f, ignored because no approval log exists and sender paid exact gas fee (57762000000000 wei).",
+    "Account B control budget verified unchanged (17800000000000000 wei)."
+  ]
+}

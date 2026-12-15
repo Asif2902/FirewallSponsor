@@ -1,0 +1,51 @@
+{
+  "case": "B3-interleaved-direct-willpay",
+  "mode": "BROADCAST",
+  "sponsor": "0x774453B7A832c83a1BD4adB4ca1e332107432A8f",
+  "controlAccountB": "0x882C01C1a6eA94bbe06d9e1470adEe5971eBA49D",
+  "controlBudgetBeforeWei": "17800000000000000",
+  "controlBudgetAfterWei": "17800000000000000",
+  "controlBudgetUntouched": true,
+  "legs": [
+    {
+      "case": "B3-1-approved-0x53",
+      "txHash": "0x624651637d50fa01a9603a091d5e2c8f4b06eb6513125a047b0b1bd132c69a19",
+      "type": "0x53",
+      "status": "0x1",
+      "feeBearer": "sponsor",
+      "classification": "APPROVED_SUCCESS"
+    },
+    {
+      "case": "B3-2-direct-willpay-self",
+      "txHash": "0x69e8746c24a49f557d35a22869ab5ca5db1acb6b56cfdc2cd250a55f507426bb",
+      "type": "0x02",
+      "status": "0x1",
+      "feeBearer": "sender",
+      "classification": "SELF_PAID_STANDARD_TX"
+    },
+    {
+      "case": "B3-3-direct-willpay-spoof",
+      "txHash": "0xf4388060e28d1e076c8d79036b676113ee8fc17a3b1188b2d2e24bee4e0c9918",
+      "type": "0x02",
+      "status": "0x1",
+      "feeBearer": "sender",
+      "classification": "SELF_PAID_STANDARD_TX"
+    },
+    {
+      "case": "B3-4-declined-run0",
+      "txHash": "0xe47aa05ec12aef1748f0f0cd02b586d7f35f9c3e1201860ab41cf824e3187487",
+      "type": "0x53",
+      "status": "0x0",
+      "feeBearer": "sender",
+      "classification": "DECLINED"
+    },
+    {
+      "case": "B3-5-approved-run7",
+      "txHash": "0xebdaf38aaedbb13d1d460e1f24f38ca3c4c13109c352ee2a3c1e422b5c126cc1",
+      "type": "0x53",
+      "status": "0x1",
+      "feeBearer": "sponsor",
+      "classification": "APPROVED_SUCCESS"
+    }
+  ]
+}

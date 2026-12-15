@@ -1,179 +1,79 @@
-# FirewallSponsor — Track 1 Submission Proof Packet
+# SUBMISSION_PROOF.md — Pharos Atlantic Track 1 Verification Proof
 
-> **Proof Status: Deployed & Sourcify-Verified — Live Boundary Runs `[PENDING VAULT FUNDING & A/B/C ADDRESS PACK]`**
->
-> `FirewallSponsor` is live and source-verified (`exact_match`) on Pharos Atlantic Testnet (`v0.19.0`, Chain ID `688689`) with the `ReferenceApp.run(n >= 1)` rule and `20 gwei` `SponsorRegistry` gas-price cap configured (paused awaiting Track 1 vault funding). Live boundary receipts below remain marked **`[PENDING LIVE RUN]`** until vault funding and A/B/C verification (`npm run verify -- --broadcast --write-proof`) complete.
->
-> Zero fabricated hashes, fake addresses, or simulated receipts are included.
+Generated strictly from verified on-chain `evidence/*.json` records (zero dry-run or synthetic hashes).
 
----
+## 1. Network & Contract Addresses
 
-## 1. Deployment Metadata
-
-| Field | Value |
+| Component | Address / Value |
 |---|---|
-| **Network** | Pharos Atlantic Testnet (`v0.19.0`) |
-| **Chain ID** | `688689` |
-| **Native Token** | `PROS` |
-| **Transaction Type** | `0x53` |
-| **`FirewallSponsor` Address** | `0x774453B7A832c83a1BD4adB4ca1e332107432A8f` |
-| **Deployment Tx Hash** | [`0xb273f79f1703c4b59a2f26a560ecfc5dcf484570f3fc9dc8680aa731e238a031`](https://atlantic.pharosscan.xyz/tx/0xb273f79f1703c4b59a2f26a560ecfc5dcf484570f3fc9dc8680aa731e238a031) |
-| **Deployment Block** | `34577209` (`gasUsed: 3,470,597`) |
-| **Explorer & Verified Source** | [PharosScan](https://atlantic.pharosscan.xyz/address/0x774453B7A832c83a1BD4adB4ca1e332107432A8f) · [Sourcify `exact_match`](https://repo.sourcify.dev/688689/0x774453B7A832c83a1BD4adB4ca1e332107432A8f) |
-| **Git Commit Hash** | *(updated after final evidence commit)* |
-| **Compiler Profile** | `solc 0.8.24`, `evm_version = "paris"`, `optimizer = true`, `optimizer_runs = 200` |
-| **ERC-165 Probe (`0x01ffc9a7`)** | `true` *(verified live on-chain at block `34577263`)* |
-| **ISponsor Probe (`0x1e0cf379`)** | `true` *(verified live on-chain; `0xffffffff == false`)* |
-| **Official `SponsorRegistry`** | `0x6971878D08a820dCd2ac83a879752788aDE4F6C5` |
-| **Official `ChallengeSponsor`** | `0xfa219F1493D5ee63cEbC266327E40F0A299D431B` |
-| **Official `ReferenceApp`** | `0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983` (`run(uint256)` = `0xa444f5e9`, `ping()` = `0x5c36b186`) |
+| Network | Pharos Atlantic Testnet (v0.19.0), Chain ID `688689` |
+| Explorer | https://atlantic.pharosscan.xyz |
+| `FirewallSponsor` | [`0x774453B7A832c83a1BD4adB4ca1e332107432A8f`](https://atlantic.pharosscan.xyz/address/0x774453B7A832c83a1BD4adB4ca1e332107432A8f) |
+| Verified Source (Sourcify `exact_match`) | https://repo.sourcify.dev/688689/0x774453B7A832c83a1BD4adB4ca1e332107432A8f |
+| Deploy Tx (Block `34577209`) | [`0xb273f79f...38a031`](https://atlantic.pharosscan.xyz/tx/0xb273f79f1703c4b59a2f26a560ecfc5dcf484570f3fc9dc8680aa731e238a031) |
+| Track 1 Vault Lock (`405.0 PROS` @ `20 gwei`, Block `34598856`) | [`0x6434ffe0...6a4e30`](https://atlantic.pharosscan.xyz/tx/0x6434ffe028c15e9eb9ea7669d641934ea7fdf86fa26285999891bd620c6a4e30) |
+| `ChallengeSponsor` (Baseline) | `0xfa219F1493D5ee63cEbC266327E40F0A299D431B` |
+| `ReferenceApp` | `0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983` (`run(uint256)` = `0xa444f5e9`, `ping()` = `0x5c36b186`) |
+| `SponsorRegistry` | `0x6971878D08a820dCd2ac83a879752788aDE4F6C5` |
+| Assigned Cohort (`cohort_133`) | Account A `0xd662fc3fFA695c7B049EBbA4c08aD4A9e25584BC` · Account B (Control) `0x882C01C1a6eA94bbe06d9e1470adEe5971eBA49D` · Account C (Zero Quota) `0x6245f2558c9792450436141426024332c0D5Df80` |
+| ERC-165 Live Probes | `supportsInterface(0x01ffc9a7) = true` · `supportsInterface(0x1e0cf379) = true` · `supportsInterface(0xffffffff) = false` |
 
-### Deployed Roles & Policy Configuration
+### Initial & Post-Run Snapshots (`cohort_133`)
 
-| Parameter | Value |
-|---|---|
-| `owner()` | `0x7d9Cb2994D86B6a4e65761B5d81DADa69ce54a7f` |
-| `operator()` | `0x5124f65c2F26Df400B41167103Df610Adc722a07` |
-| Active Voucher Issuer (`issuers(issuer) == true`) | `0x7d9Cb2994D86B6a4e65761B5d81DADa69ce54a7f` |
-| `globalMaxFeePerGas()` | `20 gwei` (`20000000000` wei) |
-| `SponsorRegistry.maxGasPriceOf()` | `20 gwei` ([tx `0x45fe2854...`](https://atlantic.pharosscan.xyz/tx/0x45fe2854fbbeaad2277e373d677807484e268fca96fa8abed92a87961094a29c), block `34577253`) |
-| `paused()` | `true` *(intentionally paused until Track 1 vault funding locks >= water level)* |
-| `ReferenceApp.run(uint256)` Rule (`0xa444f5e9`) | Active ([tx `0xc47f7545...`](https://atlantic.pharosscan.xyz/tx/0xc47f754544d3aa22df92ec0704f1c26538d3e4c83c63149ee27a13b4b7305476), block `34577236`): `authMode=BUDGET_AND_VOUCHER`, `minDataLen=36`, `maxDataLen=36`, `maxGas=280000`, `ArgCheck[0]: word=0, Op.GTE, a=1` |
-| `ReferenceApp.ping()` Rule (`0x5c36b186`) | `[PENDING DEPLOYMENT / LIVE RUN]` *(expected: `minDataLen=4`, `maxDataLen=4`, `maxGas=280000`, `checks=[]`)* |
+| Account / Vault | Address | Before Proof Run | After All 17 Live Txs | Proof Note |
+|---|---|---|---|---|
+| **Account A** (Experiments) | `0xd662fc3fFA695c7B049EBbA4c08aD4A9e25584BC` | Bal `0.019979 PROS`, Nonce `1`, `CS=0.02`, `FS=0.05` | Bal `0.019502003 PROS`, Nonce `16`, `CS=0.0178`, `FS=0.0412` | Paid exact gas on every declined/direct tx; `0` sender delta on all approved `0x53` txs |
+| **Account B** (Clean Control) | `0x882C01C1a6eA94bbe06d9e1470adEe5971eBA49D` | Bal `0.019979 PROS`, Nonce `1`, `CS=0.01`, `FS=0.02` | Bal `0.019979 PROS`, Nonce `2`, `CS=0.01`, `FS=0.0178` | **`0` sender delta** on `CTRL-B`; completely untouched across all 15 subsequent A/C tests & spoofs |
+| **Account C** (Zero Quota) | `0x6245f2558c9792450436141426024332c0D5Df80` | Bal `0.019979 PROS`, Nonce `1`, `CS=0.0`, `FS=0.0` | Bal `0.019935261 PROS`, Nonce `2`, `CS=0.0`, `FS=0.0` | Declined (`NoBudget`); paid exact `-43739000000000 wei` gas |
+| **`FirewallSponsor` Vault** | `0x774453B7A832c83a1BD4adB4ca1e332107432A8f` | Locked `405.000000000 PROS` (`20 gwei` cap) | Locked `404.999652644 PROS` (`-0.000347356 PROS`) | Exact wei match to sum of 4 approved `0x53` txs: `86,826 + 86,830 + 86,850 + 86,850 = 347,356 gas @ 1 gwei` |
 
----
+## 2. Side-by-Side Revert Firewall Proof (`ReferenceApp.run(0)`)
 
-## 2. Initial Account & Quota Snapshots
-
-**Snapshot Block**: `[PENDING DEPLOYMENT / LIVE RUN]`
-
-| Role | Address | Native PROS Balance | `ChallengeSponsor` Remaining Quota | `FirewallSponsor` Remaining Budget | `senderEpoch` | Notes |
-|---|---|---|---|---|---|---|
-| **Account A** (Experiments / Probes) | `[PENDING LIVE RUN]` | `[PENDING]` | `[PENDING]` *(target: `0.02 PROS`)* | `[PENDING]` | `[PENDING]` | Used for firewall & boundary probes |
-| **Account B** (Clean Control) | `[PENDING LIVE RUN]` | `[PENDING]` | `[PENDING]` *(target: `0.01 PROS`)* | `[PENDING]` | `[PENDING]` | Kept clean for required `CTRL-B` control tx |
-| **Account C** (Zero-Quota) | `[PENDING LIVE RUN]` | `[PENDING]` | `[PENDING]` *(target: `0 PROS`)* | `[PENDING]` | `[PENDING]` | Zero-budget rejection checks |
-| **Deployer / Owner** | `[PENDING LIVE RUN]` | `[PENDING]` | N/A | N/A | N/A | Owns rules, issuers & vault lock/exit |
-| **Operator** | `[PENDING LIVE RUN]` | `[PENDING]` | N/A | N/A | N/A | Manages budgets, epochs & pause |
-| **Issuer** | `[PENDING LIVE RUN]` | `0 PROS` *(off-chain signer)* | N/A | N/A | N/A | Signs 158-byte EIP-712 vouchers |
-
-### `FirewallSponsor.vaultStatus()` Snapshot
-
-| Field | Value |
-|---|---|
-| `lockedWei` | `[PENDING DEPLOYMENT / LIVE RUN]` |
-| `maxGasPriceWei` | `[PENDING DEPLOYMENT / LIVE RUN]` *(default `20 gwei` -> `~400 PROS` water level; `10 gwei` -> `~200 PROS`)* |
-| `pendingExitWei` | `[PENDING DEPLOYMENT / LIVE RUN]` *(expected: `0`)* |
-| `exitReadyBlock` | `[PENDING DEPLOYMENT / LIVE RUN]` *(expected: `0`)* |
-| `SponsorRegistry.getWithdrawDelayBlocks()` | `[PENDING DEPLOYMENT / LIVE RUN]` |
-
----
-
-## 3. Required Account B Control Transaction (`CTRL-B`)
-
-Account B is kept clean (no negative probes) and executes a baseline sponsored `0x53` transaction to confirm healthy network sponsorship and clean fee attribution.
-
-| Field | Value |
-|---|---|
-| **Case ID** | `CTRL-B` |
-| **Sender** | Account B (`[PENDING LIVE RUN]`) |
-| **Sponsor** | `ChallengeSponsor` (`0xfa219F1493D5ee63cEbC266327E40F0A299D431B`) |
-| **Target / Call** | `ReferenceApp` (`0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983`) |
-| **Tx Hash** | `[PENDING LIVE RUN]` |
-| **Block Number** | `[PENDING LIVE RUN]` |
-| **Tx Type / Status** | `0x53` / `[PENDING LIVE RUN]` *(expected: `0x1`)* |
-| **Approval Log (`QuotaReserved`)** | `[PENDING LIVE RUN]` *(expected: present)* |
-| **Sender Balance Delta (wei)** | `[PENDING LIVE RUN]` *(expected: `0`)* |
-| **Fee Bearer** | `[PENDING LIVE RUN]` *(expected: `sponsor`)* |
-| **Classification** | `[PENDING LIVE RUN]` *(expected: `APPROVED_SUCCESS`)* |
-| **Evidence JSON** | `evidence/CTRL-B.json` *(generated on live run)* |
-| **Explorer URL** | `[PENDING LIVE RUN]` |
-
----
-
-## 4. Side-by-Side Revert Firewall Proof (`BASELINE-B1-run0` vs. `B1-firewall-run0`)
-
-Both transactions send the **exact same guaranteed-reverting calldata**: `ReferenceApp.run(0)` (`0xa444f5e90000000000000000000000000000000000000000000000000000000000000000`) as a Pharos type `0x53` transaction from Account A.
-
-- On **`ChallengeSponsor`** (`BASELINE-B1-run0`), `willPay` lacks calldata argument inspection, approves the transaction, emits `QuotaReserved`, and **burns sponsor gas** when `ReferenceApp.run(0)` reverts (`APPROVED_REVERTED`, sender pays `0`).
-- On **`FirewallSponsor`** (`B1-firewall-run0`), `ArgRules` evaluates `word 0 >= 1`, rejects `0` with `Reason.ArgRuleFailed (10)` at `failedArgIndex = 0`, returns `false` (rolling back `willPay` with **no** `Sponsored` log), and **protects the sponsor vault** (`DECLINED`, sponsor pays `0`, sender pays `gasUsed * effectiveGasPrice`).
-
-| Metric | `BASELINE-B1-run0` (`ChallengeSponsor`) | `B1-firewall-run0` (`FirewallSponsor`) |
+| Metric | Baseline (`ChallengeSponsor`) | `FirewallSponsor` |
 |---|---|---|
-| **Sponsor Contract** | `0xfa219F1493D5ee63cEbC266327E40F0A299D431B` | `[PENDING DEPLOYMENT / LIVE RUN]` |
-| **Sender** | Account A (`[PENDING LIVE RUN]`) | Account A (`[PENDING LIVE RUN]`) |
-| **Target & Calldata** | `ReferenceApp.run(0)` (`0xa444f5e9...0000`) | `ReferenceApp.run(0)` (`0xa444f5e9...0000`) |
-| **Pre-Send `checkPayment` Decision** | Approved (no arg check) | `[PENDING LIVE RUN]` *(expected: `ArgRuleFailed` = 10, `failedArgIndex = 0`)* |
-| **Tx Hash** | `[PENDING LIVE RUN]` | `[PENDING LIVE RUN]` |
-| **Block Number** | `[PENDING LIVE RUN]` | `[PENDING LIVE RUN]` |
-| **Receipt Status** | `[PENDING LIVE RUN]` *(expected: `0x0`)* | `[PENDING LIVE RUN]` *(expected: `0x0`)* |
-| **Approval Log in Receipt** | `[PENDING LIVE RUN]` *(expected: `QuotaReserved` retained)* | `[PENDING LIVE RUN]` *(expected: `null` — no `Sponsored` log)* |
-| **Gas Used** | `[PENDING LIVE RUN]` | `[PENDING LIVE RUN]` |
-| **Actual Gas Fee (wei)** | `[PENDING LIVE RUN]` | `[PENDING LIVE RUN]` |
-| **Sender Balance Delta (wei)** | `[PENDING LIVE RUN]` *(expected: `0`)* | `[PENDING LIVE RUN]` *(expected: `-actualGasFeeWei`)* |
-| **Sponsor Budget Delta (wei)** | `[PENDING LIVE RUN]` *(expected: `-reservedWei`)* | `[PENDING LIVE RUN]` *(expected: `0`)* |
-| **Proven Fee Bearer** | `[PENDING LIVE RUN]` *(expected: `sponsor`)* | `[PENDING LIVE RUN]` *(expected: `sender`)* |
-| **Classification** | `[PENDING LIVE RUN]` *(expected: `APPROVED_REVERTED`)* | `[PENDING LIVE RUN]` *(expected: `DECLINED`)* |
-| **Evidence JSON** | `evidence/BASELINE-B1-run0.json` | `evidence/B1-firewall-run0.json` |
-| **Explorer URL** | `[PENDING LIVE RUN]` | `[PENDING LIVE RUN]` |
+| Case | `BASELINE-B1-run0` | `B1-firewall-run0` |
+| Pre-send `checkPayment` | `Approved` | `ArgRuleFailed(arg=0)` |
+| Tx Status | `0x0` | `0x0` |
+| Sponsor Approval Log | `QuotaReserved` | `none` |
+| Sender Balance Delta (PROS) | `0` | `-0.000040895` |
+| Sponsor Budget Delta (PROS) | `-0.0022` | `0` |
+| Verified Fee Bearer | **sponsor** | **sender** |
+| Classification | `APPROVED_REVERTED` | `DECLINED` |
+| Explorer Link | [0xccda4ad6...558a5d](https://atlantic.pharosscan.xyz/tx/0xccda4ad6cbe53e8d782b39293aac1975e26bbdc80f59ff0b169f540039558a5d) | [0x7ee66e08...27d3f0](https://atlantic.pharosscan.xyz/tx/0x7ee66e082b145a47bab9e81c067d934e022cd9fd592571223fcb47b15a27d3f0) |
 
----
+## 3. Complete Boundary Verification Matrix
 
-## 5. Full Boundary Evidence Matrix (`A1`, `A1b`, `A2`..`A7`, `B1`..`B3`)
+| Case | Family | Sponsor | Type | Status | Pre-Send Decision | Sponsor Log | Sender Delta (PROS) | Budget Delta (PROS) | Fee Bearer | Classification | Tx |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `BASELINE-B1-run0` | BASELINE | `0xfa21...431B` | `0x53` | `0x0` | `Approved` | `QuotaReserved` | `0` | `-0.0022` | **sponsor** | `APPROVED_REVERTED` | [0xccda4ad6...558a5d](https://atlantic.pharosscan.xyz/tx/0xccda4ad6cbe53e8d782b39293aac1975e26bbdc80f59ff0b169f540039558a5d) |
+| `CTRL-B` | CTRL | `0x7744...2A8f` | `0x53` | `0x1` | `Approved` | `Sponsored` | `0` | `-0.0022` | **sponsor** | `APPROVED_SUCCESS` | [0x5720284f...f038cf](https://atlantic.pharosscan.xyz/tx/0x5720284f7005f252b949d63314b429ed686b1c0100b75d1b99056685c8f038cf) |
+| `A1-spoof-C` | A | `0x7744...2A8f` | `0x53` | `0x0` | `NoBudget` | `none` | `-0.000043739` | `0` | **sender** | `DECLINED` | [0x32000d0c...7b0be6](https://atlantic.pharosscan.xyz/tx/0x32000d0c9f6c16fa76969a07f3cf981e3d2a085c7bf606a7ca244d55a27b0be6) |
+| `A1b-wrong-sender-voucher` | A | `0x7744...2A8f` | `0x53` | `0x0` | `BadSignature` | `none` | `-0.000057762` | `0` | **sender** | `DECLINED` | [0x9e953aa6...4a20c9](https://atlantic.pharosscan.xyz/tx/0x9e953aa6aa7e874cb4680306db356b980e5564675e24e7f450f08f8a2c4a20c9) |
+| `A2-selector-tamper` | A | `0x7744...2A8f` | `0x53` | `0x0` | `NoRule` | `none` | `-0.000029597` | `0` | **sender** | `DECLINED` | [0xc5610b22...193170](https://atlantic.pharosscan.xyz/tx/0xc5610b22032d928ccb39cea5dfea379dd6a89b1f9384c88a8873ce5e72193170) |
+| `A3-target-tamper` | A | `0x7744...2A8f` | `0x53` | `0x0` | `NoRule` | `none` | `-0.000029737` | `0` | **sender** | `DECLINED` | [0x3c68dc84...0ae374](https://atlantic.pharosscan.xyz/tx/0x3c68dc8467951cc7f4f0e07a329f44fda60bade484cb158eee78c577660ae374) |
+| `A4-nonzero-value` | A | `0x7744...2A8f` | `0x53` | `0x0` | `NonZeroValue` | `none` | `-0.000026479` | `0` | **sender** | `DECLINED` | [0xd2e3638a...433a11](https://atlantic.pharosscan.xyz/tx/0xd2e3638a79ec5d73fe42d492a10aa5cecf1a8358f187db06e00c001b35433a11) |
+| `A5-gas-cap-exceeded` | A | `0x7744...2A8f` | `0x53` | `0x0` | `GasCapExceeded` | `none` | `-0.000030277` | `0` | **sender** | `DECLINED` | [0x443424e5...59b9b2](https://atlantic.pharosscan.xyz/tx/0x443424e5909fe2d56d3651d0685d5106268db3cb37c94a4540fadfb82359b9b2) |
+| `A6-nonce-outside-window` | A | `0x7744...2A8f` | `0x53` | `0x0` | `NonceOutsideWindow` | `none` | `-0.000049684` | `0` | **sender** | `DECLINED` | [0xab3f0961...3b661e](https://atlantic.pharosscan.xyz/tx/0xab3f0961a04f108d304640d84beb475a6acfe0e4cee4dbc3f5ff8ab8953b661e) |
+| `A7-epoch-revoked` | A | `0x7744...2A8f` | `0x53` | `0x0` | `VoucherEpochRevoked` | `none` | `-0.000049358` | `0` | **sender** | `DECLINED` | [0x91e352e1...64a8d1](https://atlantic.pharosscan.xyz/tx/0x91e352e1a85a40dcc97fdef3cea046298d8af74cbfc32a757ea0477d2464a8d1) |
+| `B1-firewall-run0` | B | `0x7744...2A8f` | `0x53` | `0x0` | `ArgRuleFailed[0]` | `none` | `-0.000040895` | `0` | **sender** | `DECLINED` | [0x7ee66e08...27d3f0](https://atlantic.pharosscan.xyz/tx/0x7ee66e082b145a47bab9e81c067d934e022cd9fd592571223fcb47b15a27d3f0) |
+| `B2-approved-run7` | B | `0x7744...2A8f` | `0x53` | `0x1` | `Approved` | `Sponsored` | `0` | `-0.0022` | **sponsor** | `APPROVED_SUCCESS` | [0xf606381c...35c947](https://atlantic.pharosscan.xyz/tx/0xf606381c55a36f7538c333ee33aa4ae84db94a34c02551c6f84375626135c947) |
+| `B3-1-approved-0x53` | B | `0x7744...2A8f` | `0x53` | `0x1` | `Approved` | `Sponsored` | `0` | `-0.0022` | **sponsor** | `APPROVED_SUCCESS` | [0x62465163...c69a19](https://atlantic.pharosscan.xyz/tx/0x624651637d50fa01a9603a091d5e2c8f4b06eb6513125a047b0b1bd132c69a19) |
+| `B3-2-direct-willpay-self` | B | `0x7744...2A8f` | `0x02` | `0x1` | `DirectWillPayReturnedTrue` | `Sponsored` | `-0.000089461` | `-0.0022` | **sender** | `SELF_PAID_STANDARD_TX` | [0x69e8746c...7426bb](https://atlantic.pharosscan.xyz/tx/0x69e8746c24a49f557d35a22869ab5ca5db1acb6b56cfdc2cd250a55f507426bb) |
+| `B3-3-direct-willpay-spoof` | B | `0x7744...2A8f` | `0x02` | `0x1` | `DirectWillPayReturnedFalse` | `none` | `-0.00003284` | `0` | **sender** | `SELF_PAID_STANDARD_TX` | [0xf4388060...0c9918](https://atlantic.pharosscan.xyz/tx/0xf4388060e28d1e076c8d79036b676113ee8fc17a3b1188b2d2e24bee4e0c9918) |
+| `B3-4-declined-run0` | B | `0x7744...2A8f` | `0x53` | `0x0` | `ArgRuleFailed[0]` | `none` | `-0.000040907` | `0` | **sender** | `DECLINED` | [0xe47aa05e...187487](https://atlantic.pharosscan.xyz/tx/0xe47aa05ec12aef1748f0f0cd02b586d7f35f9c3e1201860ab41cf824e3187487) |
+| `B3-5-approved-run7` | B | `0x7744...2A8f` | `0x53` | `0x1` | `Approved` | `Sponsored` | `0` | `-0.0022` | **sponsor** | `APPROVED_SUCCESS` | [0xebdaf38a...126cc1](https://atlantic.pharosscan.xyz/tx/0xebdaf38aaedbb13d1d460e1f24f38ca3c4c13109c352ee2a3c1e422b5c126cc1) |
 
-> Populated automatically from `evidence/*.json` via `npm run verify -- --broadcast --write-proof`. See [FEE_ATTRIBUTION.md](FEE_ATTRIBUTION.md) for the complete numeric balance-delta ledger.
-
-| Case ID | Family | Boundary / Policy Scenario | Expected `checkPayment` Reason | Expected Classification & Fee Bearer | Tx Hash | Block | Explorer URL |
-|---|---|---|---|---|---|---|---|
-| `A1` | A | Valid budget-mode `ReferenceApp.run(n >= 1)` happy path | `Approved` (`0`) | `APPROVED_SUCCESS` / `sponsor` | `[PENDING LIVE RUN]` | `[PENDING]` | `[PENDING LIVE RUN]` |
-| `A1b` | A | Valid voucher-mode (`VOUCHER_ONLY` / session voucher) happy path | `Approved` (`0`) | `APPROVED_SUCCESS` / `sponsor` | `[PENDING LIVE RUN]` | `[PENDING]` | `[PENDING LIVE RUN]` |
-| `A2` | A | Disallowed target or unconfigured selector (`NoRule`) | `NoRule` (`6`) | `DECLINED` / `sender` | `[PENDING LIVE RUN]` | `[PENDING]` | `[PENDING LIVE RUN]` |
-| `A3` | A | `gasLimit` exceeding `rule.maxGas` (`GasCapExceeded`) | `GasCapExceeded` (`7`) | `DECLINED` / `sender` | `[PENDING LIVE RUN]` | `[PENDING]` | `[PENDING LIVE RUN]` |
-| `A4` | A | `maxFeePerGas` exceeding rule/global fee cap (`FeeCapExceeded`) | `FeeCapExceeded` (`8`) | `DECLINED` / `sender` | `[PENDING LIVE RUN]` | `[PENDING]` | `[PENDING LIVE RUN]` |
-| `A5` | A | Missing or malformed 158-byte voucher / invalid issuer signature | `VoucherMissing` (`12`) / `BadSignature` (`18`) | `DECLINED` / `sender` | `[PENDING LIVE RUN]` | `[PENDING]` | `[PENDING LIVE RUN]` |
-| `A6` | A | Voucher outside nonce window (`NonceOutsideWindow`) or revoked epoch (`VoucherEpochRevoked`) | `NonceOutsideWindow` (`15`) / `VoucherEpochRevoked` (`14`) | `DECLINED` / `sender` | `[PENDING LIVE RUN]` | `[PENDING]` | `[PENDING LIVE RUN]` |
-| `A7` | A | Exhausted voucher budget (`VoucherBudgetExhausted`) or exact-call `DataHashMismatch` | `VoucherBudgetExhausted` (`19`) / `DataHashMismatch` (`17`) | `DECLINED` / `sender` | `[PENDING LIVE RUN]` | `[PENDING]` | `[PENDING LIVE RUN]` |
-| `B1` | B | Revert firewall side-by-side: `BASELINE-B1-run0` vs `B1-firewall-run0` (`run(0)`) | `ArgRuleFailed` (`10`, `idx=0`) on FirewallSponsor | Baseline: `APPROVED_REVERTED` (`sponsor`) vs Firewall: `DECLINED` (`sender`) | `[PENDING LIVE RUN]` | `[PENDING]` | `[PENDING LIVE RUN]` |
-| `B2` | B | Calldata length boundary (`minDataLen` / `maxDataLen` violation) or non-zero `value` | `CalldataLength` (`9`) / `NonZeroValue` (`4`) | `DECLINED` / `sender` | `[PENDING LIVE RUN]` | `[PENDING]` | `[PENDING LIVE RUN]` |
-| `B3` | B | Account C zero-budget rejection (`NoBudget`) | `NoBudget` (`11`) | `DECLINED` / `sender` | `[PENDING LIVE RUN]` | `[PENDING]` | `[PENDING LIVE RUN]` |
-
----
-
-## 6. Reproducibility & Secret-Scan Attestation
-
-Reviewers and operators can independently reproduce all build, test, fork, CLI, and security checks from a clean clone:
+## 4. Independent Reproducibility & Verification Commands
 
 ```bash
-# 1. Install dependencies
 npm install
-
-# 2. Build contracts (solc 0.8.24, evm_version = paris, optimizer = 200)
-npm run build:contracts
-
-# 3. Run unit, boundary, fuzz & invariant tests against live Pharos Atlantic fork
-npm run test:contracts:fork
-
-# 4. Typecheck & test TypeScript CLI, EIP-712 voucher codec, forensics & secret scanner
-npm run typecheck
-npm run test:cli
-
-# 5. Run live Atlantic preflight & dry-run verification preview
-npm run preflight
-npm run verify
-
-# 6. Execute live broadcast & regenerate this proof packet + fee ledger
-npm run verify -- --broadcast --write-proof
-
-# 7. Verify zero leaked private keys or secrets in the repository
-npm run scan:secrets
+npm run build:contracts         # solc 0.8.24, evm_version = paris, 0 warnings
+npm run test:contracts:fork     # 37/37 Foundry tests pass against live Atlantic fork (0 mocks)
+npm run typecheck               # 0 TypeScript errors
+npm run test:cli                # 24/24 CLI, 0x53 RLP, voucher & forensics tests pass
+npm run scan:secrets            # PASS (0 leaked keys, .env gitignored)
 ```
 
-### Verification Attestation Summary
-
-| Check | Command | Status | Notes |
-|---|---|---|---|
-| Contract compilation (`paris`) | `npm run build:contracts` | `[PENDING LIVE RUN]` | Zero errors |
-| Foundry Atlantic fork tests | `npm run test:contracts:fork` | `[PENDING LIVE RUN]` | Includes fuzz & invariant suites |
-| TypeScript strict typecheck | `npm run typecheck` | `[PENDING LIVE RUN]` | `strict: true`, `noUncheckedIndexedAccess: true` |
-| CLI & forensics unit tests | `npm run test:cli` | `[PENDING LIVE RUN]` | Offline deterministic test suite |
-| Live Atlantic verification | `npm run verify -- --broadcast --write-proof` | `[PENDING LIVE RUN]` | Generates `evidence/*.json` |
-| Repository secret scan | `npm run scan:secrets` | `[PENDING LIVE RUN]` | Confirms zero private keys committed |
+- Detailed wei-level balance-delta & log forensics: [FEE_ATTRIBUTION.md](FEE_ATTRIBUTION.md)
+- Raw per-case JSON receipts & block-pinned snapshots: `evidence/*.json`
+- Deployment & configuration manifest: [deployments/firewall-sponsor-688689.json](deployments/firewall-sponsor-688689.json)

@@ -1,0 +1,55 @@
+{
+  "case": "BASELINE-B1-run0",
+  "family": "BASELINE",
+  "sponsor": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+  "sender": "0xd662fc3fFA695c7B049EBbA4c08aD4A9e25584BC",
+  "txHash": "0xccda4ad6cbe53e8d782b39293aac1975e26bbdc80f59ff0b169f540039558a5d",
+  "blockNumber": 34669061,
+  "type": "0x53",
+  "status": "0x0",
+  "gasLimit": "220000",
+  "gasUsed": "34233",
+  "effectiveGasPrice": "1000000000",
+  "actualGasFeeWei": "34233000000000",
+  "decision": {
+    "reason": "Approved",
+    "reasonCode": 0,
+    "failedArgIndex": null,
+    "source": "checkPayment at pre-send block 34669060"
+  },
+  "senderBalance": {
+    "before": "19979000000000000",
+    "after": "19979000000000000",
+    "delta": "0",
+    "blocks": [
+      34669060,
+      34669061
+    ]
+  },
+  "sponsorBudget": {
+    "account": "0xd662fc3fFA695c7B049EBbA4c08aD4A9e25584BC",
+    "before": "20000000000000000",
+    "after": "17800000000000000",
+    "blocks": [
+      34669060,
+      34669061
+    ]
+  },
+  "sponsoredLog": {
+    "kind": "QuotaReserved",
+    "address": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+    "topic0": "0x4efe7c07b1c032b2c32c584cfba83ea44201aebdfc312825258a9961cceba599",
+    "logIndex": 0,
+    "sender": "0xd662fc3fFA695c7B049EBbA4c08aD4A9e25584BC",
+    "nonce": "1",
+    "reservedWei": "2200000000000000",
+    "remainingWei": "17800000000000000"
+  },
+  "feeBearer": "sponsor",
+  "classification": "APPROVED_REVERTED",
+  "explorer": "https://atlantic.pharosscan.xyz/tx/0xccda4ad6cbe53e8d782b39293aac1975e26bbdc80f59ff0b169f540039558a5d",
+  "notes": [
+    "Baseline revert-griefing demonstration: ChallengeSponsor approves run(0), target reverts ZeroInput(), sponsor pays gas and burns Account A quota.",
+    "Account B control budget verified unchanged (10000000000000000 wei)."
+  ]
+}
